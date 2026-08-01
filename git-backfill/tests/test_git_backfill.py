@@ -18,6 +18,14 @@ class ParsingTests(unittest.TestCase):
         self.assertEqual(backfill.parse_commit_range("2"), (2, 2))
         self.assertEqual(backfill.parse_commit_range("1-3"), (1, 3))
 
+    def test_default_schedule_includes_every_calendar_day(self) -> None:
+        args = backfill.build_parser().parse_args(
+            [
+                "--repo", ".", "--start", "2030-01-01", "--end", "2030-01-07", "--commits-per-day", "1",
+            ]
+        )
+        self.assertEqual(args.days, frozenset(range(7)))
+
     def test_plan_is_ordered_reproducible_and_within_hours(self) -> None:
         settings = backfill.Settings(
             repo=Path("."),

@@ -165,8 +165,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--days",
         type=parse_weekdays,
-        default=parse_weekdays("mon,tue,wed,thu,fri"),
-        help="Included weekdays (default: mon,tue,wed,thu,fri).",
+        default=parse_weekdays("mon,tue,wed,thu,fri,sat,sun"),
+        help="Included weekdays (default: every day).",
     )
     parser.add_argument(
         "--working-hours",

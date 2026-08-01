@@ -32,7 +32,7 @@ python3.12 -m unittest discover -s tests -v
 
 ## Usage
 
-Preview a weekday schedule before changing anything:
+Preview an every-calendar-day schedule before changing anything:
 
 ```bash
 python3.12 git_backfill.py \
@@ -89,7 +89,7 @@ Only the exact word `push` sends commits to GitHub. Any other input leaves them 
 | `--branch NAME` | Branch that must already be checked out; defaults to current branch. |
 | `--start`, `--end` | Inclusive ISO dates. |
 | `--commits-per-day N` or `MIN-MAX` | Fixed or random count on each included day. |
-| `--days mon,...` | Included weekdays; defaults to Monday through Friday. |
+| `--days mon,...` | Included weekdays; defaults to every calendar day. |
 | `--working-hours HH:MM-HH:MM` | Random timestamp window; defaults to `09:00-17:30`. |
 | `--timezone IANA_NAME` | Timestamp timezone; defaults to the local timezone. |
 | `--message-template TEXT` | Repeatable commit-message template. |
